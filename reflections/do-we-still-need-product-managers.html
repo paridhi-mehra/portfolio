@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do we still need product managers? Paridhi Mehra</title>
+  <meta name="description" content="If AI can write the PRD, what was the PM's job all along?" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paridhi Mehra" />
+  <meta property="og:title" content="Do we still need product managers?" />
+  <meta property="og:description" content="If AI can write the PRD, what was the PM's job all along?" />
+  <meta property="og:url" content="https://paridhi-mehra.github.io/portfolio/reflections/do-we-still-need-product-managers.html" />
+  <meta property="og:image" content="https://paridhi-mehra.github.io/portfolio/reflections/images/og-do-we-still-need-product-managers.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Do we still need product managers?" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://paridhi-mehra.github.io/portfolio/reflections/images/og-do-we-still-need-product-managers.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%238b7ab8'/%3E%3Ctext x='50' y='70' font-family='Georgia, serif' font-size='62' font-weight='600' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=7" />
+  <link rel="stylesheet" href="writing.css?v=12" />
+  <style>
+    .ba-wrap { margin: 1.6rem 0 2.4rem; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
+    .ba { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+    .ba thead th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.8rem 1rem; width: 50%; }
+    .ba thead th:first-child { background: #f1efeb; color: var(--muted); }
+    .ba thead th:last-child { background: var(--accent-soft); color: #5d4d8f; }
+    .ba td { padding: 0.85rem 1rem; vertical-align: top; }
+    .ba td:first-child { color: var(--muted); }
+    .ba td:last-child { font-weight: 500; }
+    .ba tbody tr + tr td { border-top: 1px solid var(--border); }
+    @media (max-width: 560px) {
+      .ba thead { display: none; }
+      .ba tr { display: block; padding: 0.85rem 1rem; }
+      .ba tbody tr + tr { border-top: 1px solid var(--border); }
+      .ba td { display: block; padding: 0; border: none !important; }
+      .ba td::before { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.1rem; }
+      .ba td:first-child::before { content: "Before LLMs"; color: var(--muted); }
+      .ba td:last-child { margin-top: 0.55rem; }
+      .ba td:last-child::before { content: "After LLMs"; color: var(--accent); }
+    }
+    .venn { margin: 1.8rem 0 2rem; text-align: center; }
+    .venn-row { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .venn-col { flex: 1 1 220px; max-width: 300px; }
+    .venn-col p { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0; }
+    .venn svg { width: 100%; height: auto; }
+    .chart-ph { margin: 1.8rem 0 0.6rem; border: 1.5px dashed var(--accent); border-radius: 14px; padding: 3rem 1rem; text-align: center; color: #5d4d8f; background: var(--accent-soft); font-size: 0.95rem; }
+    .source { font-size: 0.9rem; color: var(--muted); margin: 0 0 2rem; }
+    .source a { color: inherit; }
+    .study-fig { margin: 1.8rem 0 2rem; }
+    .study-fig img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .study-fig figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }
+    .study-fig figcaption a { color: inherit; }
+    .tap-hint { display: none; }
+    @media (max-width: 640px) { .tap-hint { display: inline; } }
+    .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 0 0 2.2rem; }
+    .role { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 12px; padding: 1.1rem 1.1rem 1.2rem; }
+    .role h3 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--c); margin: 0 0 0.7rem; }
+    .role .shared { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--muted); line-height: 1.4; }
+    .role .own { margin: 0; font-family: 'Fraunces', serif; font-size: 1.12rem; line-height: 1.35; color: var(--text); }
+    @media (max-width: 640px) { .roles { grid-template-columns: 1fr; } }
+  </style>
+  <!-- Microsoft Clarity analytics -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zewjdeljp3");
+  </script>
+</head>
+<body class="read-page">
+
+  <nav class="topnav">
+    <a href="../index.html" class="brand">Paridhi Mehra</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span class="bar"></span></button>
+    <div class="navlinks">
+      <a href="../index.html#built">Work</a>
+      <a href="../index.html#how">Where I Fit</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="index.html">Reflections</a>
+    </div>
+  </nav>
+
+  <header class="hero-band">
+    <div class="inner">
+      <p class="series-label"><a href="index.html">Working with AI</a> · 04</p>
+      <h1>Do we still need product managers?</h1>
+      <p class="article-meta">3 min read</p>
+    </div>
+  </header>
+
+  <article class="read">
+    <div class="body">
+      <p>If you are a PM, you have probably asked yourself this a few times. If you are trying to become one, you may be wondering whether you are walking into a role that is about to shrink. And if you are building a team, you may already be convinced that an engineer with AI can do it all.</p>
+      <p>None of these thoughts are unreasonable. A lot of what used to fill a PM's week can now be done much faster be it writing PRDs, putting together a market analysis, writing user stories and even building a prototype.</p>
+      <p>So it is a fair question. And the answer depends on what you believe the PM's job actually was.</p>
+
+      <h2>What did it take to get an idea engineering ready?</h2>
+      <p>Earlier in my career, when I wrote a PRD, it would take me many days, sometimes weeks, before I was sure it was ready to share with engineering. Every use case had to be covered. Every corner case and unhappy flow had to be thought of and put down before passing it to engineers.</p>
+      <p>But it was not the writing that took time. I was trying to move all the context in my head into one place. The customer pain points, business needs, technical feasibility and everything else I knew that could help the team make sense of what we were building.</p>
+      <p>Then came user stories. Breaking one huge piece of work into tasks small enough to be done independently, ideally within a day. That took another few days.</p>
+      <p>With AI, a lot of this gets faster. But it cannot build the context for me. It does not know what a customer said on a call or why the business is nervous about a feature. That context still has to come from me.</p>
+      <p>The PM's job was never to write the PRD. The PRD was one of the ways the PM did the job.</p>
+      <p class="pull">A PM's job was to turn fragmented context into clear direction.</p>
+
+      <h2>Throughput was never the problem</h2>
+      <p>With AI, engineers can now go from idea to production much faster than before. Code gets written quickly. Features ship quickly.</p>
+      <p>But building speed was rarely the problem. Direction was.</p>
+      <p>Most teams did not fail because they could not build fast enough. They failed because they built the wrong thing, or the right thing for the wrong user, or the right thing at the wrong time.</p>
+      <p>When building gets faster, a wrong direction gets expensive faster too.</p>
+      <p class="pull">AI amplifies strengths and it amplifies weaknesses equally.</p>
+      <p>A team with clear direction moves much faster. A team without it just builds the wrong thing sooner.</p>
+      <p>So we need to be more deliberate about the steps before building.</p>
+
+      <h2>What changes in the day</h2>
+      <div class="ba-wrap">
+        <table class="ba">
+          <thead><tr><th scope="col">Before LLMs</th><th scope="col">After LLMs</th></tr></thead>
+          <tbody>
+            <tr><td>Writes the PRD</td><td>Defines the problem and uses AI to stress-test it</td></tr>
+            <tr><td>Spends days on research and analysis</td><td>Lets AI cover more ground, then decides what it means</td></tr>
+            <tr><td>Writes user stories and acceptance criteria</td><td>Decides what needs to be specified and reviews what AI drafts</td></tr>
+            <tr><td>Designs one or two flows</td><td>Explores several approaches quickly and picks one</td></tr>
+            <tr><td>Hands requirements to engineering</td><td>Works in a tighter loop with engineers who also use AI</td></tr>
+            <tr><td>Measures progress through documents produced</td><td>Separates output from actual progress</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Does everyone do everything now?</h2>
+      <p>A PM can build a prototype. A designer can write code. An engineer can draft a PRD with AI. So does everyone do everything now?</p>
+      <p>Not quite. The three roles used to be separate circles. Now they overlap a lot more, but they have not merged.</p>
+      <figure class="venn" aria-label="Before: product, design and engineering as three separate circles. Now: the same three circles overlapping like a Venn diagram.">
+        <div class="venn-row">
+          <div class="venn-col">
+            <svg viewBox="0 0 300 220" aria-hidden="true" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+              <circle cx="90" cy="62" r="52" fill="#8b7ab8" fill-opacity="0.22" stroke="#8b7ab8" stroke-width="1.5"/>
+              <circle cx="210" cy="62" r="52" fill="#c89b6d" fill-opacity="0.22" stroke="#c89b6d" stroke-width="1.5"/>
+              <circle cx="150" cy="163" r="52" fill="#6fa38f" fill-opacity="0.22" stroke="#6fa38f" stroke-width="1.5"/>
+              <text x="90" y="67" fill="#2b2724">Product</text>
+              <text x="210" y="67" fill="#2b2724">Design</text>
+              <text x="150" y="168" fill="#2b2724">Engineering</text>
+            </svg>
+            <p>Before</p>
+          </div>
+          <div class="venn-col">
+            <svg viewBox="0 0 300 220" aria-hidden="true" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+              <circle cx="115" cy="85" r="70" fill="#8b7ab8" fill-opacity="0.22" stroke="#8b7ab8" stroke-width="1.5"/>
+              <circle cx="185" cy="85" r="70" fill="#c89b6d" fill-opacity="0.22" stroke="#c89b6d" stroke-width="1.5"/>
+              <circle cx="150" cy="145" r="70" fill="#6fa38f" fill-opacity="0.22" stroke="#6fa38f" stroke-width="1.5"/>
+              <text x="88" y="70" fill="#2b2724">Product</text>
+              <text x="212" y="70" fill="#2b2724">Design</text>
+              <text x="150" y="190" fill="#2b2724">Engineering</text>
+            </svg>
+            <p>Now</p>
+          </div>
+        </div>
+      </figure>
+      <div class="roles">
+        <div class="role" style="--c:#8b7ab8"><h3>Design</h3><p class="shared">Anyone can make a mockup.</p><p class="own">Designers make it feel effortless and welcoming to use.</p></div>
+        <div class="role" style="--c:#c89b6d"><h3>Engineering</h3><p class="shared">Anyone can write code.</p><p class="own">Engineers make it secure, reliable and scalable.</p></div>
+        <div class="role" style="--c:#6fa38f"><h3>Product</h3><p class="shared">Anyone can draft a PRD.</p><p class="own">A PM makes sure it is worth building before anyone builds it.</p></div>
+      </div>
+
+      <h2>Should PMs code?</h2>
+      <p>A recent Anthropic study offers an interesting observation. Across 58 companies, the software people reported building with AI was largely split along these lines. Product features and technical infrastructure remained largely with technical staff.</p>
+      <figure class="study-fig">
+        <a href="images/anthropic-software-built-with-ai.webp" target="_blank" rel="noopener"><img src="images/anthropic-software-built-with-ai.webp" width="1920" height="1774" loading="lazy" alt="Anthropic chart: software built with AI, by the builder's role and the software's purpose. Engineers mostly built products and client work (38) and technical infrastructure (18). Non-technical staff such as executives, operations and finance mostly built internal apps and dashboards." /></a>
+        <figcaption>Source: Anthropic, <a href="https://www.anthropic.com/research/working-with-ai" target="_blank" rel="noopener">"Working with AI"</a> (Nov 2026)<span class="tap-hint"> · Tap the chart to zoom</span></figcaption>
+      </figure>
+      <p>In a small team with a few engineers, a PM who can build and ship is very useful.</p>
+      <p>In a team with enough engineers, the PM is more valuable deciding what is worth building.</p>
+
+      <h2>So, do we still need product managers?</h2>
+      <p>If the job was writing documents, we probably need fewer of them.</p>
+      <p>If the job was deciding what is worth building, we may need better ones.</p>
+    </div>
+
+    <a href="talking-to-an-llm.html" class="next">
+      <span class="card-label">Read next</span>
+      <span class="next-title">Talking to an LLM</span>
+    </a>
+    <a href="index.html" class="back">← All of Working with AI</a>
+  </article>
+
+  <footer><p>© 2026 Paridhi Mehra</p></footer>
+  <script src="../nav.js?v=2"></script>
+</body>
+</html>
